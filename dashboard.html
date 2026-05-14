@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+
+    <div class="dashboard">
+        
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+            <h2>🏀 Sport</h2>
+            <ul>
+                <li><a href="dashboard.html">Inicio</a></li>
+                <li><a href="usuarios.html">Usuarios</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="#" onclick="logoutUser(); return false;">Cerrar sesión</a></li>
+            </ul>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Panel de Control</h1>
+                </div>
+                <div class="topbar-actions">
+                    <div class="topbar-item notifications">
+                        <button id="notificationBtn" class="icon-btn" type="button">
+                            🔔
+                            <span id="notificationBadge" class="badge">0</span>
+                        </button>
+                        <div id="notificationDropdown" class="dropdown hidden">
+                            <div class="dropdown-header">Notificaciones</div>
+                            <div id="dropdownNotifications" class="dropdown-list"></div>
+                            <button id="markAllRead" class="btn-edit">Marcar todo leído</button>
+                        </div>
+                    </div>
+                    <div class="topbar-item profile">
+                        <button id="profileBtn" class="icon-btn profile-btn" type="button">
+                            <span class="avatar">US</span>
+                            <span id="profileName">Perfil</span>
+                        </button>
+                        <div id="profileDropdown" class="dropdown hidden">
+                            <div class="dropdown-header">Cuenta</div>
+                            <div class="dropdown-list">
+                                <div class="profile-item">
+                                    <strong id="profileDropdownUser">Usuario</strong>
+                                    <span id="profileDropdownRole">Rol</span>
+                                </div>
+                            </div>
+                            <button id="logoutBtn" class="btn-delete">Cerrar sesión</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card green">
+                    Total Productos<br>
+                    <strong id="totalProducts">0</strong>
+                </div>
+                <div class="card orange">
+                    Bajos en Stock<br>
+                    <strong id="lowStockCount">0</strong>
+                </div>
+                <div class="card blue">
+                    Usuarios Activos<br>
+                    <strong id="activeUsersCount">0</strong>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="inventoryChart"></canvas>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="api.js"></script>
+    <script src="session.js"></script>
+    <script src="topbar.js"></script>
+    <script src="inventory-data.js"></script>
+</body>
+</html>

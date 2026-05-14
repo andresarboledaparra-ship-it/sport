@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="reportes">
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🏀 Sport</h2>
+        <ul>
+            <li><a href="dashboard.html">Inicio</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="inventario.html">Inventario</a></li>
+            <li class="active"><a href="reportes.html">Reportes</a></li>
+            <li><a href="#" onclick="logoutUser(); return false;">Cerrar sesión</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="content">
+        <h1>Reportes</h1>
+
+        <div class="charts-row">
+            <div class="chart-panel">
+                <h2>Productos / Análisis</h2>
+                <canvas id="reportBarChart"></canvas>
+            </div>
+            <div class="chart-panel">
+                <h2>Ventas semanales</h2>
+                <canvas id="reportLineChart"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="session.js"></script>
+<script src="api.js"></script>
+<script src="inventory-data.js"></script>
+</body>
+</html>

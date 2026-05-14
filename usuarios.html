@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="usuarios">
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🏀 Sport</h2>
+        <ul>
+            <li><a href="dashboard.html">Inicio</a></li>
+            <li class="active"><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="inventario.html">Inventario</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="#" onclick="logoutUser(); return false;">Cerrar sesión</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="content">
+        <h1>Gestión de Usuarios</h1>
+
+        <section class="form-card">
+            <h2 id="userFormTitle">Crear usuario</h2>
+            <form id="userCrudForm" class="crud-form">
+                <input id="userId" type="hidden">
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="userName">Nombre</label>
+                        <input id="userName" type="text" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userEmail">Correo</label>
+                        <input id="userEmail" type="email" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userRole">Rol</label>
+                        <select id="userRole" required>
+                            <option value="Usuario">Usuario</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userAge">Edad</label>
+                        <input id="userAge" type="number" min="1" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userStatus">Estado</label>
+                        <select id="userStatus" required>
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userPassword">Contraseña</label>
+                        <input id="userPassword" type="password" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button id="userSubmitButton" type="submit" class="btn-add">Crear usuario</button>
+                    <button id="userCancelEdit" type="button" class="btn-delete hidden">Cancelar edicion</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Botón decorativo -->
+        <button id="addUserButton" class="btn-add">+ Agregar Usuario</button>
+
+        <!-- Tabla dinámica -->
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="usersTableBody"></tbody>
+        </table>
+
+    </main>
+
+</div>
+
+<script src="session.js"></script>
+<script src="api.js"></script>
+<script src="users-data.js"></script>
+</body>
+</html>

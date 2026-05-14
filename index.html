@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sport Warehouse</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="logo">🏀 SPORT WAREHOUSE</h1>
+            <h2>Inicio de Sesión</h2>
+
+            <!-- Formulario de login contra backend -->
+            <form id="loginForm" class="form-container">
+                <input id="loginUsername" type="text" placeholder="Correo" required>
+                <input id="loginPassword" type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-login">Iniciar Sesión</button>
+            </form>
+
+            <a href="#" id="forgotLink" class="forgot">¿Olvidaste tu contraseña?</a>
+
+            <!-- Modal de recuperación de contraseña -->
+            <div id="recoveryModal" style="display: none; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <h3 style="margin-bottom: 15px;">Recuperar Contraseña</h3>
+                <input id="recoveryUsername" type="text" placeholder="Ingresa tu usuario" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: none; box-sizing: border-box;">
+                <button id="recoverBtn" type="button" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 10px;">Recuperar</button>
+                <button id="cancelBtn" type="button" style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;">Cancelar</button>
+                <div id="recoveryMessage" style="margin-top: 15px; color: #fff; font-size: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
